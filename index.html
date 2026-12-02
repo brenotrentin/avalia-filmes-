@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F0E14"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>Meus Filmes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600&display=swap">
+<style>
+:root{--y:#FFC800;--d:#2C2B33;--l:#97949B;--b:#0F0E14;--h:'Impact','Anton','Arial Narrow',sans-serif;--t:'Barlow',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;background:var(--b);color:var(--y);font-family:var(--t);font-weight:500}
+button,input,textarea{font-family:inherit}
+#app{max-width:480px;height:100%;margin:0 auto;display:flex;flex-direction:column;position:relative}
+#home{flex:1;min-height:0;display:flex;flex-direction:column}
+header{display:flex;gap:12px;align-items:center;padding:14px 16px 8px}
+.logo{width:56px;height:56px;flex:none;fill:var(--y)}
+.sb{flex:1;position:relative}
+.sb input{width:100%;height:40px;border:0;border-radius:10px;background:var(--y);color:var(--b);font:600 16px var(--t);padding:0 40px 0 12px;outline:0}
+.sb input::placeholder{color:rgba(15,14,20,.55)}
+.sb svg{position:absolute;right:10px;top:8px;width:24px;height:24px;stroke:var(--b);fill:none;stroke-width:2.2;stroke-linecap:round}
+#fl{display:flex;gap:10px;padding:6px 16px 10px}
+#fl button{flex:1;height:38px;border:0;border-radius:10px;background:var(--d);color:var(--l);font:13px var(--h);letter-spacing:.6px}
+#fl button.on{background:var(--y);color:var(--b)}
+main{flex:1;overflow-y:auto;padding:4px 12px 16px}
+#grid{display:grid;gap:8px}
+.card{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:2/3;background:var(--l);border:0;padding:0;display:block;width:100%}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.bd{position:absolute;left:0;top:0;min-width:34px;height:30px;padding:0 9px 0 8px;background:var(--y);color:var(--b);border-radius:0 0 16px 0;font:17px var(--h);display:flex;align-items:center;justify-content:center}
+.bd svg{width:18px;height:18px;fill:var(--b)}
+.c4 .bd,.c5 .bd{min-width:26px;height:24px;font-size:13px;padding:0 6px;border-radius:0 0 12px 0}
+.c4 .bd svg,.c5 .bd svg{width:13px;height:13px}
+.c4,.c5{gap:6px!important}
+.em{grid-column:1/-1;text-align:center;color:var(--l);padding:40px 0}
+nav{display:flex;justify-content:space-between;padding:12px 24px;border-top:3px solid var(--d);background:var(--b)}
+.ib{width:56px;height:56px;border:0;border-radius:12px;background:var(--y);display:grid;place-items:center}
+.ib svg{width:34px;height:34px;fill:var(--b)}
+#detail{flex:1;min-height:0;overflow-y:auto;padding:0 16px 16px}
+.dh{display:flex;align-items:center;gap:8px;padding:14px 0 10px}
+.dh h1{flex:1;margin:0;text-align:center;font:34px/1.05 var(--h);text-transform:uppercase}
+.tb{width:40px;height:40px;border:0;border-radius:10px;background:var(--d);color:var(--y);font:26px/1 var(--h);flex:none;display:grid;place-items:center}
+.pw{display:flex;justify-content:center}
+.pw img{width:min(58%,250px);aspect-ratio:2/3;object-fit:cover;border-radius:16px;background:var(--l)}
+hr{border:0;height:3px;background:var(--d);margin:16px -16px}
+.row{display:flex;gap:16px;align-items:center}
+.rt{flex:none;display:grid;place-items:center}
+.sc{display:flex;align-items:stretch;font-size:var(--fs,84px);line-height:1}
+.sc .n{font:1em/1 var(--h);display:block}
+.sc svg{width:.3em;height:1em;margin:0 .04em;stroke:var(--y);stroke-width:4;stroke-linecap:round;fill:none;flex:none}
+.sc .m{font:.4em/1 var(--h);align-self:flex-end}
+.tri{display:flex;flex-wrap:wrap;justify-content:center;width:120px}
+.tri svg{width:58px;height:58px;fill:var(--y)}
+.tri svg:first-child{margin:0 31px}
+.info{flex:1;min-width:0;background:var(--d);border-radius:12px;padding:14px 16px}
+.info .f{margin:0 0 14px}.info .f:last-child{margin:0}.info small{display:block;margin-bottom:3px;font:600 11px var(--t);letter-spacing:1px;color:var(--l);text-transform:uppercase}.info b{font:22px/1.1 var(--h);font-weight:400}
+.info .rs{font:600 15px/1.4 var(--t);color:var(--y)}
+.ss{margin-top:14px;display:grid;gap:6px}
+.ss div{display:flex;justify-content:space-between;background:var(--d);border-radius:10px;padding:10px 14px;font:19px var(--h)}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.pn{width:100%;max-width:480px;max-height:92%;overflow-y:auto;background:var(--b);border:3px solid var(--d);border-bottom:0;border-radius:18px 18px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ph h2{margin:0;font:28px var(--h);text-transform:uppercase}
+.seg{display:flex;gap:8px;margin-bottom:10px}
+.seg button,.bt,.sv,.dl,.cl button{border:0;border-radius:10px;background:var(--d);color:var(--y);font:16px var(--h);padding:10px 14px;letter-spacing:.4px}
+.seg button{flex:1}.seg .on,.cl .on{background:var(--y);color:var(--b)}
+label,.lb{display:block;margin:10px 0 0;font:15px var(--h);letter-spacing:.4px}
+label input:not([type=checkbox]),textarea{display:block;width:100%;margin-top:5px;border:0;border-radius:10px;background:var(--d);color:var(--y);font:600 16px var(--t);padding:10px 12px;outline:0}
+.ck{display:flex;align-items:center;gap:8px;font:600 16px var(--t)}
+.ck input{width:20px;height:20px;accent-color:var(--y)}
+.sr{display:flex;gap:8px;align-items:center;margin-top:8px}
+.sr span{font:17px var(--h);width:34px}
+.sr .sn{flex:1;border:0;border-radius:10px;background:var(--d);color:var(--y);font:600 16px var(--t);padding:10px 12px;min-width:0}
+.sr .ck{margin:0;font-size:15px}
+.pr{display:flex;gap:12px;margin-top:6px;align-items:flex-start}
+.pr img{width:84px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;background:var(--l)}
+.pr>div{display:grid;gap:8px}
+.dis{opacity:.45}
+.sv{background:var(--y);color:var(--b);width:100%;margin-top:14px;font-size:20px}
+.dl{width:100%;margin-top:10px;color:var(--l)}
+.er{color:#ff8a8a;margin:8px 0 0;min-height:1em;font-size:15px}
+.cl{display:flex;gap:8px}.cl button{flex:1}
+textarea{min-height:90px;font-size:13px}
+.st{display:flex;gap:10px;margin-top:8px}.st div{flex:1;background:var(--d);border-radius:10px;padding:10px;text-align:center;font:30px var(--h)}.st small{display:block;font:13px var(--t);color:var(--l)}
+.tmn{font:12px var(--t);color:var(--l);margin:8px 0 0}.rl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.rl button{border:0;background:var(--d);color:var(--y);border-radius:10px;padding:6px;font:600 12px var(--t)}.rl img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;background:var(--l);display:block;margin-bottom:4px}.ac{display:flex;gap:8px;margin-top:8px}.ac .bt{flex:1;padding:10px 6px;font-size:14px}
+</style>
+</head>
+<body>
+<div id="app">
+  <section id="home">
+    <header>
+      <svg class="logo" viewBox="515 515 1238 1238" aria-label="Logo"><path d="M1752.48,667.38v547.3c0,69.25-56.14,125.39-125.39,125.39H1211.5c-14.41,0-26.09-11.68-26.09-26.09v-257.12c0-14.41,11.68-26.09,26.09-26.09h154.02c14.41,0,26.09-11.68,26.09-26.09v-50.92c0-14.41-11.68-26.09-26.09-26.09h-205.57c-14.41,0-26.09,11.68-26.09,26.09v772.64c0,14.41-11.68,26.09-26.09,26.09H695.98c-14.41,0-26.09-11.68-26.09-26.09V953.74c0-14.41-11.68-26.09-26.09-26.09H541.33c-14.41,0-26.09-11.68-26.09-26.09V541.33c0-14.41,11.68-26.09,26.09-26.09h1059.01C1684.37,515.23,1752.48,583.35,1752.48,667.38z"/><path d="M1543.81,1752.48h-355.94c-1.36,0-2.46-1.1-2.46-2.46v-307.01c0-1.36,1.1-2.46,2.46-2.46h355.94c1.36,0,2.46,1.1,2.46,2.46v307.01C1546.27,1751.38,1545.17,1752.48,1543.81,1752.48z"/></svg>
+      <div class="sb"><input id="q" type="search" placeholder="Buscar" autocomplete="off"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></div>
+    </header>
+    <div id="fl"></div>
+    <main><div id="grid"></div></main>
+  </section>
+  <section id="detail" hidden></section>
+  <nav>
+    <button type="button" class="ib" data-act="add" aria-label="Adicionar"><svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg></button>
+    <button type="button" class="ib" data-act="menu" aria-label="Perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 22c0-6 3.5-9 9-9s9 3 9 9z"/></svg></button>
+  </nav>
+</div>
+<div id="sheet" hidden></div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.2L12 17.6 5.6 21.2 7 14l-5.3-5 7.2-.9z"/></svg>';
+const S={items:[],q:'',sk:null,sd:1,cols:3,cur:null,sheet:null,D:null,msg:'',arm:false};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fd=s=>s?s.split('-').reverse().join('/'):'—';
+const score=i=>i.type==='series'?(i.ss&&i.ss.length?i.ss.reduce((a,x)=>a+x.r,0)/i.ss.length:null):(i.r==null?null:i.r);
+const fm=n=>Number.isInteger(n)?n:Math.round(n*10)/10;
+function ph(t){const w=String(t).toUpperCase().split(/\s+/),L=[];let c='';w.forEach(x=>{if((c+' '+x).trim().length>11&&c){L.push(c);c=x}else c=(c+' '+x).trim()});if(c)L.push(c);const y=225-(L.length-1)*24;const tx=L.map((l,i)=>`<text x="150" y="${y+i*48}" text-anchor="middle" font-family="Impact,Anton,sans-serif" font-size="40" fill="#0F0E14">${E(l)}</text>`).join('');return 'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450"><rect width="300" height="450" fill="#97949B"/>${tx}</svg>`)}
+const M=(t,y,r,w,s)=>({id:uid(),type:'movie',t,y,r,w,s,p:null,ss:[]});
+function seed(){return[
+M('Luther: O Cair da Noite',2023,10,'2026-11-20','O detetive Luther sai da prisão para caçar um serial killer que o desafia.'),
+M('Fale Comigo',2022,8,'2026-11-12','Um grupo de jovens se diverte com uma mão embalsamada que invoca espíritos, até as consequências ficarem sérias.'),
+M('Amsterdam',2022,8,'2026-11-03','Três amigos se veem no meio de uma conspiração nos anos 1930.'),
+M('O Protetor: Capítulo Final',2023,8,'2026-10-25','Robert McCall encontra um novo lar na Itália e enfrenta a máfia local.'),
+M('Trem-Bala',2022,11,'2026-10-15','Cinco assassinos se encontram a bordo de um trem de alta velocidade no Japão.'),
+M('John Wick 4: Baba Yaga',2023,11,'2026-10-05','John Wick enfrenta a Alta Cúpula numa luta pela própria liberdade.'),
+M('John Wick 3: Parabellum',2019,11,'2026-09-28','Com uma recompensa pela cabeça, John Wick precisa fugir de assassinos.'),
+M('John Wick: Um Novo Dia para Matar',2017,11,'2026-09-20','John Wick é obrigado a cumprir um antigo juramento.'),
+M('John Wick',2014,11,'2026-09-12','Um ex-assassino aposentado volta à ativa em busca de vingança.'),
+M('Dois Caras Legais',2016,10,'2026-09-01','Um detetive atrapalhado e um brutamontes investigam um caso na Los Angeles de 1977.'),
+M('O Homem do Futuro',2011,10,'2026-08-20','Um cientista inventa uma máquina do tempo e volta ao passado para consertar um amor perdido.')]}
+const RAW=`O Homem do Futuro|2011|10|2024-02-05|
+Dois Caras Legais|2016|10|2024-01-16|
+John Wick 3|2019|S|2022-03-16|
+Trem-Bala|2022|S|2023-10-12|
+O Protetor: Capítulo Final|2023|8|2025-06-06|
+Amsterdam|2022|8|2022-06-06|
+Fale Comigo|2022|8|2022-06-06|
+Luther: O Cair da Noite|2023|10|2023-06-06|
+A Queda|2022|9|2023-06-06|
+Meu Cunhado é um Vampiro|2023|6|2024-06-06|
+Along with the Gods: Os Dois Mundos|2017|S|2019-06-06|
+Along with the Gods: Os Últimos 49 Dias|2018|S|2019-06-06|
+Pixels|2015|S|2016-06-06|
+Agente da U.N.C.L.E.|2015|8|2023-12-11|
+Entre Facas e Segredos|2019|S|2020-06-06|
+A Origem|2010|10|2019-06-06|
+Glass Onion|2022|10|2023-06-06|
+Anônimo|2021|10|2023-12-01|
+A Incrível História de Henry Sugar|2023|8|2024-06-06|
+Em Ritmo de Fuga|2017|S|2023-06-27|
+Tudo Bem no Natal que Vem|2020|9|2024-05-26|
+Resistência|2023|9|2023-06-06|
+Top Gun: Maverick|2022|S|2022-06-06|
+Prey: A Caçada|2022|10|2022-06-06|
+Madame Teia|2024|5|2024-06-06|
+Beekeeper: Rede de Vingança|2024|10|2024-06-06|
+Late Night with the Devil|2023|9|2024-04-27|
+O Dublê|2024|10|2024-08-01|
+Matador de Aluguel|2024|9|2024-06-06|
+Planeta dos Macacos: O Reinado|2024|8|2024-06-06|
+Se Beber, Não Case!|2009|S|2024-06-06|
+Se Beber, Não Case! 2|2011|S|2024-06-06|
+Se Beber, Não Case! 3|2013|S|2024-06-06|
+Divertidamente 2|2024|9|2024-06-06|
+Evidências do Amor|2024|7|2024-06-06|
+Bad Boys para Sempre|2020|8|2024-06-06|
+Better Call Saul|2015|S|2023-09-16|1
+Um Tira da Pesada 4|2024|7|2024-06-06|
+Godzilla e Kong: O Novo Império|2024|9|2024-06-06|
+Círculo de Fogo|2013|10|2025-06-06|
+Argylle|2024|3|2024-06-06|
+Contra o Mundo|2023|7|2024-07-18|
+O Menu|2022|8|2024-06-06|
+Armas em Jogo|2019|8|2024-07-18|
+La La Land|2016|9|2024-04-27|
+Palm Springs|2020|9|2024-06-06|
+Bad Boys: Até o Fim|2024|10|2024-06-06|
+Twisters|2024|9|2024-09-21|
+Gigante de Aço|2011|S|2024-10-03|
+Coringa: Delírio a Dois|2024|7.5|2024-10-05|
+Casamento Sangrento|2019|8|2024-06-06|
+Amor a Toda Prova|2011|9|2024-10-18|
+Hellboy e o Homem Torto|2024|8|2024-06-06|
+Transformers: O Início|2024|10|2024-06-06|
+Lift: Roubo nas Alturas|2024|9|2024-06-06|
+O Agente Faixa-Preta|2024|10|2024-06-06|
+Robô Selvagem|2024|S|2024-06-06|
+R.I.P.D.: Agentes do Além|2013|10|2024-06-06|
+R.I.P.D. 2: Ascensão dos Condenados|2022|6|2024-06-06|
+Alien: Romulus|2024|10|2024-12-12|
+Gladiador 2|2024|9|2024-12-14|
+O Auto da Compadecida 2|2024|10|2024-06-06|
+Guardiões da Galáxia Vol. 1|2014|S|2024-12-18|
+Guardiões da Galáxia Vol. 2|2017|S|2024-12-18|
+Guardiões da Galáxia Vol. 3|2023|S|2024-12-18|
+A Ligação|2020|9|2025-01-06|
+Rota de Fuga|2013|8|2025-01-10|
+Família do Bagulho|2013|10|2025-06-06|
+No Limite do Amanhã|2014|8|2025-01-14|
+A Guerra do Amanhã|2021|S|2025-01-15|
+Caça aos Gângsteres|2013|10|2025-01-21|
+Battleship: A Batalha dos Mares|2012|10|2025-06-06|
+7 Homens e um Destino|2016|S|2025-06-06|
+Sonic 3|2024|10|2026-06-06|
+Django Livre|2012|9|2025-02-09|
+Relações de Família|2019|7|2025-02-12|
+A Substância|2024|6|2025-06-06|
+Wallace & Gromit: A Vingança|2024|8|2025-02-16|
+Vizinhos Nada Secretos|2016|7|2025-06-06|
+Pisque Duas Vezes|2024|8|2025-06-06|
+Amor e Monstros|2020|8|2025-02-06|
+O Homem Duplicado|2013|8|2025-03-09|
+Uma Aventura LEGO|2014|S|2025-06-06|
+The Electric State|2025|S|2025-06-06|
+Chico Bento e a Goiabeira Maraviosa|2025|10|2025-03-04|
+Ruby Sparks: A Namorada Perfeita|2012|7|2025-06-06|
+Mickey 17|2025|9|2025-04-12|
+O Infiltrado|2021|8|2025-06-06|
+Força Bruta|2022|9|2025-06-06|
+Acompanhante Perfeita|2025|8|2025-06-06|
+Alita: Anjo de Combate|2019|S|2025-06-06|
+A Teia|2024|10|2025-06-06|
+Thunderbolts*|2025|10|2025-05-04|
+Arcane|2021|S|2025-05-06|1
+Missão: Impossível – Protocolo Fantasma|2011|10|2025-06-06|
+Missão: Impossível – Efeito Fallout|2018|9|2025-06-06|
+Missão: Impossível – O Acerto Final|2025|S|2025-06-06|
+Nocaute|2015|10|2025-06-03|
+O Contador 2|2025|8|2025-06-06|
+Os Perdedores|2010|9|2025-06-06|
+Predador: Assassinos de Assassinos|2025|8|2025-06-06|
+Pecadores|2025|7|2025-06-06|
+Labirinto: A Magia do Tempo|1986|8|2025-06-06|
+K-pop Demon Hunters|2025|6|2025-06-06|
+Superman|2025|S|2025-07-19|
+Chefes de Estado|2025|9|2025-07-20|
+Um Maluco no Golfe|1996|9|2025-06-06|
+Um Maluco no Golfe 2|2025|9|2025-06-06|
+O Mentalista|2008|S|2025-07-06|1
+F1: O Filme|2025|10|2025-08-23|
+Corra que a Polícia Vem Aí!|2025|8|2025-08-06|
+Inimigo do Estado|1998|9|2025-08-06|
+Jogo Sujo|2025|9|2025-06-06|
+Quarteto Fantástico|2025|7|2025-08-05|
+Uma Advogada Brilhante|2022|6|2025-06-06|
+Guerra sem Regras|2024|8|2025-06-06|
+Um Dia Fora de Controle|2025|6|2025-06-06|
+Luther|2010|10|2025-11-30|1
+Predador: Terras Selvagens|2025|9|2025-06-06|
+O Meu Querido Elfo|2019|5|2025-06-06|
+O Fantasma do Paraíso|1974|7|2026-01-22|
+Wake Up Dead Man: Um Mistério Knives Out|2025|10|2026-01-25|
+O Sobrevivente|2025|9|2026-06-06|
+Truque de Mestre: 3º Ato|2025|10|2026-06-06|
+Twisted Metal|2023|8|2026-02-06|2
+8 Mulheres e um Segredo|2018|7|2026-06-06|
+11 Homens e um Segredo|2001|8|2026-06-06|
+Tron: Ares|2025|6|2026-01-06|
+Nova Ordem Espacial|2021|S|2026-01-13|
+Dinheiro Suspeito|2026|8|2026-01-06|
+Esposa de Mentirinha|2011|9|2026-06-06|
+Anaconda|2025|9|2026-06-06|
+Fallout|2024|10|2025-06-06|2
+Dupla Perigosa|2026|8|2026-06-06|
+Justiça Artificial|2026|9|2026-06-06|
+O Refúgio|2026|7|2026-06-06|
+Máquina de Guerra|2026|7|2026-06-06|
+Jack Reacher: Sem Retorno|2016|9|2026-06-06|
+Devoradores de Estrelas|2026|S|2026-04-19|
+Michael|2026|S|2026-05-01|
+Demolidor: Renascido|2025|9|2026-06-06|1
+He-Man e os Mestres do Universo|2026|10|2026-06-15|
+Valerian e a Cidade dos Mil Planetas|2017|9|2026-06-19|
+Na Zona Cinzenta|2026|7|2026-06-06|
+Backrooms|2026|10|2026-07-19|
+Obsessão|2026|8|2026-07-19|
+Exit 8|2025|8|2026-07-06|
+Akira|1988|10|2026-07-06|
+Homem-Aranha: Um Novo Dia|2026|S|2026-09-29|
+O Afinador|2026|9|2026-09-26|
+Lanternas|2026|10|2026-10-09|1
+They Will Kill You|2026|10|2026-11-01|
+Coração Selvagem|1990|8|2026-11-22|`;
+const wk=i=>{const m=String(i.w||'').match(/\d{4}(-\d\d-\d\d)?/);return m?(m[1]?m[0]:m[0]+'-00-00'):''};
+function seed2(){return RAW.trim().split('\n').map((l,n)=>{const[t,y,r,w,k]=l.split('|');const v=r==='S'?11:parseFloat(r);const it={id:uid()+n,type:k?'series':'movie',t,y:y?+y:'',w,s:'',p:null,o:n+1,r:null,ss:[]};if(k)it.ss=Array.from({length:+k},()=>({r:v}));else it.r=v;return it}).reverse()}
+function load(){try{const r=localStorage.getItem('filmes_v3');if(r){const o=JSON.parse(r);S.items=o.items||[];S.cols=o.cols||3;return}}catch(e){}S.items=seed2()}
+function save(){try{localStorage.setItem('filmes_v3',JSON.stringify({items:S.items,cols:S.cols}))}catch(e){}}
+function rF(){const B=[['n','NOTA'],['l','LANÇAMENTO'],['w','ASSISTIDO']];$('#fl').innerHTML=B.map(([k,l])=>`<button type="button" data-act="sort" data-k="${k}" class="${S.sk===k?'on':''}">${l}${S.sk===k?(S.sd>0?' ▲':' ▼'):''}</button>`).join('')}
+function rG(){let L=S.items.filter(i=>i.t.toLowerCase().includes(S.q.toLowerCase()));
+if(S.sk){const f={n:i=>{const s=score(i);return s==null?-1:s},l:i=>+i.y||0,w:i=>wk(i)+'|'+String(i.o||0).padStart(5,'0')}[S.sk];L=[...L].sort((a,b)=>{const x=f(a),y=f(b);return(x>y?1:x<y?-1:0)*S.sd})}
+const g=$('#grid');g.className='c'+S.cols;g.style.gridTemplateColumns=`repeat(${S.cols},1fr)`;
+g.innerHTML=L.length?L.map(i=>{const s=score(i);return`<button type="button" class="card" data-act="open" data-id="${i.id}"><img alt="${E(i.t)}" src="${i.p||ph(i.t)}">${s==null?'':`<b class="bd">${s>=11?STAR:fm(s)}</b>`}</button>`}).join(''):'<p class="em">Nenhum título por aqui. Toque no + para adicionar.</p>'}
+function go(v){$('#home').hidden=v!=='home';$('#detail').hidden=v!=='detail';if(v==='detail')rD()}
+function rD(){const i=S.items.find(x=>x.id===S.cur);if(!i){go('home');return}const s=score(i);
+const big=s==null?'<div class="sc"><span class="n">–</span></div>':s>=11?`<div class="tri">${STAR}${STAR}${STAR}</div>`:`<div class="sc" style="--fs:${String(fm(s)).length>2?'clamp(40px,13vw,66px)':'clamp(52px,17vw,84px)'}"><span class="n">${fm(s)}</span><svg viewBox="0 0 10 100" preserveAspectRatio="none"><line x1="1.5" y1="97" x2="8.5" y2="3" vector-effect="non-scaling-stroke"/></svg><span class="m">10</span></div>`;
+const ss=i.type==='series'?`<div class="ss">${(i.ss||[]).map((x,n)=>`<div><span>TEMPORADA ${n+1}</span><b>${x.r>=11?'★★★':fm(x.r)}</b></div>`).join('')}</div>`:'';
+$('#detail').innerHTML=`<div class="dh"><button type="button" class="tb" data-act="back" aria-label="Voltar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><h1>${E(i.t)}</h1><button type="button" class="tb" data-act="edit" aria-label="Editar"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3 17.3V21h3.7L18 9.7 14.3 6zM20.7 7a1 1 0 000-1.4l-2.3-2.3a1 1 0 00-1.4 0l-1.8 1.8L18.9 8.8z"/></svg></button></div><div class="pw"><img src="${i.p||ph(i.t)}" alt="${E(i.t)}"></div><hr><div class="row"><div class="rt">${big}</div><div class="info"><div class="f"><small>Lançamento</small><b>${E(i.y||'—')}</b></div><div class="f"><small>Assistiu em</small><b>${fd(i.w)}</b></div><div class="f"><small>Resumo</small><span class="rs">${E(i.s||'—')}</span></div></div></div>${ss}`;
+$('#detail').scrollTop=0}
+function col(){const D=S.D,g=id=>$('#'+id);if(!g('ft'))return;D.t=g('ft').value.trim();D.y=g('fy').value;D.w=g('fw').value||(/^\d{4}-\d\d-\d\d$/.test(D.w)?'':D.w);D.s=g('fs').value;
+if(D.type==='movie'){D.r=g('fk').checked?11:(g('fr').value===''?null:Math.min(10,Math.max(0,parseFloat(g('fr').value))))}
+else{D.ss=[...document.querySelectorAll('.sr')].map(r=>({r:r.querySelector('.sk').checked?11:Math.min(10,Math.max(0,parseFloat(r.querySelector('.sn').value)||0))}))}}
+function rS(){const el=$('#sheet');if(!S.sheet){el.hidden=true;return}el.hidden=false;
+if(S.sheet==='menu'){const sc=S.items.map(score).filter(x=>x!=null),av=sc.length?fm(Math.round(sc.reduce((a,b)=>a+b,0)/sc.length*10)/10):'–';
+el.innerHTML=`<div class="pn"><div class="ph"><h2>Perfil</h2><button type="button" class="tb" data-act="close">×</button></div>
+<div class="st"><div>${S.items.length}<small>títulos</small></div><div>${av}<small>nota média</small></div></div>
+<div class="lb" style="margin-top:16px">PÔSTERES POR LINHA</div><div class="cl" style="margin-top:6px">${[2,3,4,5].map(n=>`<button type="button" data-act="cols" data-v="${n}" class="${S.cols===n?'on':''}">${n}</button>`).join('')}</div>
+<div class="lb" style="margin-top:16px">TMDB (PÔSTERES AUTOMÁTICOS)</div><label style="margin-top:6px">Read Access Token<input id="tk" type="password" autocomplete="off" placeholder="Cole aqui o token" value="${E(gt())}"></label><div class="ac"><button type="button" class="bt" data-act="tks">Salvar token</button><button type="button" class="bt" data-act="bulk">Buscar pôsteres</button></div><p class="tmn">Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p><div class="lb" style="margin-top:16px">BACKUP</div>
+<textarea id="bk" placeholder="Toque em “Gerar” para ver o backup aqui, ou cole um backup e toque em “Importar”."></textarea>
+<div class="ac"><button type="button" class="bt" data-act="gen">Gerar</button><button type="button" class="bt" data-act="copy">Copiar</button><button type="button" class="bt" data-act="imp">Importar</button></div>
+<p class="er" id="mg" style="color:var(--y)">${E(S.msg)}</p>
+<button type="button" class="dl" data-act="wipe">${S.arm?'Toque de novo para apagar tudo':'Apagar todos os títulos'}</button></div>`;return}
+const D=S.D,sr=D.type==='series';
+const rate=sr?`<div class="lb">NOTA POR TEMPORADA (a média vira a nota)</div>${D.ss.map((x,n)=>`<div class="sr"><span>T${n+1}</span><input class="sn" type="number" min="0" max="10" step="0.5" value="${x.r>=11?'':x.r}" placeholder="0 a 10"><label class="ck"><input class="sk" type="checkbox" ${x.r>=11?'checked':''}>★★★</label><button type="button" class="tb" data-act="rms" data-i="${n}">×</button></div>`).join('')}<button type="button" class="bt" style="margin-top:8px" data-act="adds">+ Temporada</button>`
+:`<label>Nota (0 a 10)<input id="fr" type="number" min="0" max="10" step="0.5" value="${D.r==null||D.r>=11?'':D.r}"></label><label class="ck"><input id="fk" type="checkbox" ${D.r>=11?'checked':''}>★★★ Acima de 10 (vale 11)</label>`;
+el.innerHTML=`<div class="pn"><div class="ph"><h2>${D.id?'Editar':'Adicionar'}</h2><button type="button" class="tb" data-act="close">×</button></div>
+<div class="seg"><button type="button" data-act="type" data-v="movie" class="${sr?'':'on'}">Filme</button><button type="button" data-act="type" data-v="series" class="${sr?'on':''}">Série</button></div>
+<label>Título<input id="ft" value="${E(D.t)}" placeholder="Nome do filme ou série"></label>
+<label>Lançamento (ano)<input id="fy" type="number" value="${E(D.y)}" placeholder="2024"></label>
+<label>Assistiu em<input id="fw" type="date" value="${E(D.w)}"></label>
+${rate}
+<label>Resumo<textarea id="fs" rows="3">${E(D.s)}</textarea></label>
+<div class="lb">PÔSTER</div><div class="pr"><img src="${D.p||ph(D.t||'Título')}" alt="${E(D.t||'Título')}"><div><label class="bt" style="margin:0">Escolher da galeria<input id="ff" type="file" accept="image/*" hidden></label><button type="button" class="bt" data-act="nop">Usar placeholder</button><button type="button" class="bt" data-act="tm">Buscar no TMDB</button></div></div>
+${S.res?`<div class="lb">RESULTADOS (toque para usar)</div><div class="rl">${S.res.map((x,n)=>`<button type="button" data-act="pick" data-n="${n}"><img src="${x.p||ph(x.t)}" alt="${E(x.t)}">${E(x.t)}${x.y?' ('+x.y+')':''}</button>`).join('')}</div>`:''}<p class="er">${E(S.msg)}</p><button type="button" class="sv" data-act="save">Salvar</button>${D.id?`<button type="button" class="dl" data-act="del">${S.arm?'Toque de novo para excluir':'Excluir'}</button>`:''}</div>`}
+function open(it){S.res=null;S.msg='';S.arm=false;S.D=it?JSON.parse(JSON.stringify(it)):{type:'movie',t:'',y:'',w:today(),s:'',r:null,p:null,ss:[{r:0}]};S.sheet='form';rS()}
+function imp(){try{const o=JSON.parse($('#bk').value);if(!o||!Array.isArray(o.items))throw 0;S.items=o.items.filter(x=>x&&x.id&&x.t);if(o.cols)S.cols=o.cols;save();rG();S.msg='Importado: '+S.items.length+' títulos.'}catch(e){S.msg='Backup inválido.'}rS()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+if(a==='sort'){const k=b.dataset.k;if(S.sk!==k){S.sk=k;S.sd=1}else if(S.sd===1)S.sd=-1;else S.sk=null;rF();rG()}
+else if(a==='open'){S.cur=b.dataset.id;go('detail')}
+else if(a==='back')go('home');
+else if(a==='add')open(null);
+else if(a==='edit')open(S.items.find(x=>x.id===S.cur));
+else if(a==='menu'){S.msg='';S.arm=false;S.sheet='menu';rS()}
+else if(a==='close'){S.sheet=null;S.D=null;rS()}
+else if(a==='type'){col();S.D.type=b.dataset.v;if(S.D.type==='series'&&!(S.D.ss&&S.D.ss.length))S.D.ss=[{r:0}];rS()}
+else if(a==='adds'){col();S.D.ss.push({r:0});rS()}
+else if(a==='rms'){col();S.D.ss.splice(+b.dataset.i,1);rS()}
+else if(a==='nop'){col();S.D.p=null;rS()}
+else if(a==='save'){col();const D=S.D;if(!D.t){S.msg='Informe o título.';rS();return}
+if(D.type==='movie'&&D.r==null){S.msg='Informe a nota.';rS();return}
+if(D.type==='series'&&!D.ss.length){S.msg='Adicione ao menos uma temporada.';rS();return}
+if(D.type==='movie')D.ss=[];else D.r=null;
+if(D.id)S.items=S.items.map(x=>x.id===D.id?D:x);else{D.id=uid();S.items.unshift(D);S.cur=null}
+save();S.sheet=null;S.D=null;S.msg='';rS();rG();if(!$('#detail').hidden)rD()}
+else if(a==='del'){if(!S.arm){col();S.arm=true;rS();return}S.items=S.items.filter(x=>x.id!==S.D.id);save();S.sheet=null;S.D=null;S.arm=false;rS();rG();go('home')}
+else if(a==='cols'){S.cols=+b.dataset.v;save();rG();rS()}
+else if(a==='gen'){$('#bk').value=JSON.stringify({items:S.items,cols:S.cols});S.msg=''}
+else if(a==='copy'){const t=$('#bk');if(!t.value)t.value=JSON.stringify({items:S.items,cols:S.cols});t.select();try{document.execCommand('copy');S.msg='Copiado.'}catch(x){S.msg='Selecione o texto e copie manualmente.'}rS()}
+else if(a==='imp')imp();
+else if(a==='tm'){col();S.msg='Buscando…';S.res=null;rS();srch(S.D.type,S.D.t,S.D.y).then(r=>{S.res=r.slice(0,9);S.msg=r.length?'':'Nada encontrado.';rS()}).catch(x=>{S.msg=x.message;rS()})}
+else if(a==='pick'){col();const x=S.res[+b.dataset.n];S.D.t=x.t;if(x.y)S.D.y=+x.y;if(x.s&&!S.D.s)S.D.s=x.s;S.D.p=x.p;S.res=null;S.msg='';rS()}
+else if(a==='tks'){try{localStorage.setItem(TK,$('#tk').value.trim());S.msg='Token salvo.'}catch(x){S.msg='Não foi possível salvar o token.'}rS()}
+else if(a==='bulk'){if(!S.bz)bulk()}
+else if(a==='wipe'){if(!S.arm){S.arm=true;rS();return}S.items=[];S.arm=false;save();rG();rS()}});
+$('#q').addEventListener('input',e=>{S.q=e.target.value;rG()});
+document.addEventListener('change',e=>{if(e.target.id!=='ff'||!e.target.files[0])return;col();const f=e.target.files[0],r=new FileReader();
+r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=300;c.height=450;const x=c.getContext('2d'),k=Math.max(300/im.width,450/im.height),w=im.width*k,h=im.height*k;x.drawImage(im,(300-w)/2,(450-h)/2,w,h);S.D.p=c.toDataURL('image/jpeg',.82);rS()};im.src=r.result};r.readAsDataURL(f)});
+const TK='filmes_tmdb',IMG='https://image.tmdb.org/t/p/w342';
+const gt=()=>{try{return localStorage.getItem(TK)||''}catch(e){return''}};
+const ms=()=>{const e=$('#mg');if(e)e.textContent=S.msg};
+async function tm(path,q){const t=gt();if(!t)throw new Error('Cole o token do TMDB em Perfil.');const r=await fetch('https://api.themoviedb.org/3/'+path+'?'+new URLSearchParams(q),{headers:{Authorization:'Bearer '+t,accept:'application/json'}});if(r.status===401)throw new Error('Token inválido. Confira em Perfil.');if(!r.ok)throw new Error('Erro do TMDB ('+r.status+').');return r.json()}
+async function srch(type,t,y){const k=type==='series'?'tv':'movie',yk=type==='series'?'first_air_date_year':'primary_release_year',q={query:t,language:'pt-BR'};if(y)q[yk]=y;let d=await tm('search/'+k,q);if(!d.results.length&&y){delete q[yk];d=await tm('search/'+k,q)}return d.results.map(x=>({t:x.title||x.name,y:(x.release_date||x.first_air_date||'').slice(0,4),s:x.overview||'',p:x.poster_path?IMG+x.poster_path:null}))}
+async function bulk(){S.arm=false;const L=S.items.filter(i=>!i.p);if(!L.length){S.msg='Todos os títulos já têm pôster.';ms();return}let ok=0;const no=[];S.bz=true;for(let n=0;n<L.length;n++){S.msg='Buscando '+(n+1)+'/'+L.length+'…';ms();try{const r=await srch(L[n].type,L[n].t,L[n].y),h=r.find(x=>x.p);if(h){L[n].p=h.p;if(!L[n].s&&h.s)L[n].s=h.s;ok++}else no.push(L[n].t)}catch(e){S.msg=e.message;S.bz=false;ms();save();rG();return}await new Promise(r=>setTimeout(r,120))}S.bz=false;save();rG();S.msg=ok+' pôsteres preenchidos.'+(no.length?' Sem resultado: '+no.join(', ')+'.':'');ms()}
+document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&!i.dataset.f){i.dataset.f=1;i.src=ph(i.alt||'')}},true);
+const SP={'Along with the Gods (1 e 2)':[['Along with the Gods: Os Dois Mundos',2017],['Along with the Gods: Os Últimos 49 Dias',2018]],'Se Beber, Não Case! (1, 2 e 3)':[['Se Beber, Não Case!',2009],['Se Beber, Não Case! 2',2011],['Se Beber, Não Case! 3',2013]],'Guardiões da Galáxia (vol. 1, 2 e 3)':[['Guardiões da Galáxia Vol. 1',2014],['Guardiões da Galáxia Vol. 2',2017],['Guardiões da Galáxia Vol. 3',2023]]};const sp=()=>{let c=0;const N=[];S.items.forEach(i=>{const p=SP[i.t];if(p){c++;p.slice().reverse().forEach(([t,y],k)=>N.push({...i,id:uid()+k,t,y,ss:[]}))}else N.push(i)});if(c){S.items=N;S.items.forEach((it,k)=>{it.o=S.items.length-k});save()}};const fx=()=>{let c=0;S.items.forEach(i=>{if(i.t==='John Wick 3'&&+i.y===2014){i.y=2019;c++}if(i.t==='Anaconda'&&+i.y===1997){i.y=2025;c++}if(i.t==='Chico Bento e a Goiabeira Maravilhosa'){i.t='Chico Bento e a Goiabeira Maraviosa';c++}});if(c)save()};load();fx();sp();rF();rG();
+})();
+</script>
+</body>
+</html>
