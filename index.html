@@ -318,16 +318,16 @@ ${rate}
 <label>Resumo<textarea id="fs" rows="3">${E(D.s)}</textarea></label>
 <div class="lb">PÔSTER</div><div class="pr"><img src="${D.p||ph(D.t||'Título')}" alt="${E(D.t||'Título')}"><div><label class="bt" style="margin:0">Escolher da galeria<input id="ff" type="file" accept="image/*" hidden></label><button type="button" class="bt" data-act="nop">Usar placeholder</button><button type="button" class="bt" data-act="tm">Buscar no TMDB</button></div></div>
 ${S.res?`<div class="lb">RESULTADOS (toque para usar)</div><div class="rl">${S.res.map((x,n)=>`<button type="button" data-act="pick" data-n="${n}"><img src="${x.p||ph(x.t)}" alt="${E(x.t)}">${E(x.t)}${x.y?' ('+x.y+')':''}</button>`).join('')}</div>`:''}<p class="er">${E(S.msg)}</p><button type="button" class="sv" data-act="save">Salvar</button>${D.id?`<button type="button" class="dl" data-act="del">${S.arm?'Toque de novo para excluir':'Excluir'}</button>`:''}</div>`}
-function open(it){S.res=null;S.msg='';S.arm=false;S.D=it?JSON.parse(JSON.stringify(it)):{type:'movie',t:'',y:'',w:today(),s:'',r:null,p:null,ss:[{r:0}]};S.sheet='form';rS()}
+function open(it){S.res=null;S.msg='';S.arm=false;S.D=it?JSON.parse(JSON.stringify(it)):{type:'movie',t:'',y:'',w:today(),s:'',r:null,p:null,ss:[{r:0}]};S.sheet='form';rS();push('sheet')}
 function imp(){try{const o=JSON.parse($('#bk').value);if(!o||!Array.isArray(o.items))throw 0;S.items=o.items.filter(x=>x&&x.id&&x.t);if(o.cols)S.cols=o.cols;save();rG();S.msg='Importado: '+S.items.length+' títulos.'}catch(e){S.msg='Backup inválido.'}rS()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
 if(a==='sort'){const k=b.dataset.k;if(S.sk!==k){S.sk=k;S.sd=1}else if(S.sd===1)S.sd=-1;else S.sk=null;rF();rG()}
-else if(a==='open'){S.cur=b.dataset.id;go('detail')}
-else if(a==='back')go('home');
+else if(a==='open'){S.cur=b.dataset.id;go('detail');push('detail')}
+else if(a==='back'){if(H[H.length-1]==='detail')history.back();else go('home')}
 else if(a==='add')open(null);
 else if(a==='edit')open(S.items.find(x=>x.id===S.cur));
-else if(a==='menu'){S.msg='';S.arm=false;S.sheet='menu';rS()}
-else if(a==='close'){S.sheet=null;S.D=null;rS()}
+else if(a==='menu'){S.msg='';S.arm=false;S.sheet='menu';rS();push('sheet')}
+else if(a==='close'){if(H[H.length-1]==='sheet')history.back();else{S.sheet=null;S.D=null;rS()}}
 else if(a==='type'){col();S.D.type=b.dataset.v;if(S.D.type==='series'&&!(S.D.ss&&S.D.ss.length))S.D.ss=[{r:0}];rS()}
 else if(a==='adds'){col();S.D.ss.push({r:0});rS()}
 else if(a==='rms'){col();S.D.ss.splice(+b.dataset.i,1);rS()}
@@ -337,8 +337,8 @@ if(D.type==='movie'&&D.r==null){S.msg='Informe a nota.';rS();return}
 if(D.type==='series'&&!D.ss.length){S.msg='Adicione ao menos uma temporada.';rS();return}
 if(D.type==='movie')D.ss=[];else D.r=null;
 if(D.id)S.items=S.items.map(x=>x.id===D.id?D:x);else{D.id=uid();S.items.unshift(D);S.cur=null}
-save();S.sheet=null;S.D=null;S.msg='';rS();rG();if(!$('#detail').hidden)rD()}
-else if(a==='del'){if(!S.arm){col();S.arm=true;rS();return}S.items=S.items.filter(x=>x.id!==S.D.id);save();S.sheet=null;S.D=null;S.arm=false;rS();rG();go('home')}
+save();S.sheet=null;S.D=null;S.msg='';popN(1);rS();rG();if(!$('#detail').hidden)rD()}
+else if(a==='del'){if(!S.arm){col();S.arm=true;rS();return}S.items=S.items.filter(x=>x.id!==S.D.id);save();S.sheet=null;S.D=null;S.arm=false;popN(2);rS();rG();go('home')}
 else if(a==='cols'){S.cols=+b.dataset.v;save();rG();rS()}
 else if(a==='gen'){$('#bk').value=JSON.stringify({items:S.items,cols:S.cols});S.msg=''}
 else if(a==='copy'){const t=$('#bk');if(!t.value)t.value=JSON.stringify({items:S.items,cols:S.cols});t.select();try{document.execCommand('copy');S.msg='Copiado.'}catch(x){S.msg='Selecione o texto e copie manualmente.'}rS()}
@@ -358,6 +358,10 @@ async function tm(path,q){const t=gt();if(!t)throw new Error('Cole o token do TM
 async function srch(type,t,y){const k=type==='series'?'tv':'movie',yk=type==='series'?'first_air_date_year':'primary_release_year',q={query:t,language:'pt-BR'};if(y)q[yk]=y;let d=await tm('search/'+k,q);if(!d.results.length&&y){delete q[yk];d=await tm('search/'+k,q)}return d.results.map(x=>({t:x.title||x.name,y:(x.release_date||x.first_air_date||'').slice(0,4),s:x.overview||'',p:x.poster_path?IMG+x.poster_path:null}))}
 async function bulk(){S.arm=false;const L=S.items.filter(i=>!i.p);if(!L.length){S.msg='Todos os títulos já têm pôster.';ms();return}let ok=0;const no=[];S.bz=true;for(let n=0;n<L.length;n++){S.msg='Buscando '+(n+1)+'/'+L.length+'…';ms();try{const r=await srch(L[n].type,L[n].t,L[n].y),h=r.find(x=>x.p);if(h){L[n].p=h.p;if(!L[n].s&&h.s)L[n].s=h.s;ok++}else no.push(L[n].t)}catch(e){S.msg=e.message;S.bz=false;ms();save();rG();return}await new Promise(r=>setTimeout(r,120))}S.bz=false;save();rG();S.msg=ok+' pôsteres preenchidos.'+(no.length?' Sem resultado: '+no.join(', ')+'.':'');ms()}
 document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&!i.dataset.f){i.dataset.f=1;i.src=ph(i.alt||'')}},true);
+const H=[];let skip=0;
+const push=l=>{H.push(l);history.pushState({l},'')};
+const popN=n=>{n=Math.min(n,H.length);if(!n)return;H.length-=n;skip++;history.go(-n)};
+addEventListener('popstate',()=>{if(skip){skip--;return}const l=H.pop();if(l==='sheet'){S.sheet=null;S.D=null;S.arm=false;rS()}else if(l==='detail')go('home')});
 const SP={'Along with the Gods (1 e 2)':[['Along with the Gods: Os Dois Mundos',2017],['Along with the Gods: Os Últimos 49 Dias',2018]],'Se Beber, Não Case! (1, 2 e 3)':[['Se Beber, Não Case!',2009],['Se Beber, Não Case! 2',2011],['Se Beber, Não Case! 3',2013]],'Guardiões da Galáxia (vol. 1, 2 e 3)':[['Guardiões da Galáxia Vol. 1',2014],['Guardiões da Galáxia Vol. 2',2017],['Guardiões da Galáxia Vol. 3',2023]]};const sp=()=>{let c=0;const N=[];S.items.forEach(i=>{const p=SP[i.t];if(p){c++;p.slice().reverse().forEach(([t,y],k)=>N.push({...i,id:uid()+k,t,y,ss:[]}))}else N.push(i)});if(c){S.items=N;S.items.forEach((it,k)=>{it.o=S.items.length-k});save()}};const fx=()=>{let c=0;S.items.forEach(i=>{if(i.t==='John Wick 3'&&+i.y===2014){i.y=2019;c++}if(i.t==='Anaconda'&&+i.y===1997){i.y=2025;c++}if(i.t==='Chico Bento e a Goiabeira Maravilhosa'){i.t='Chico Bento e a Goiabeira Maraviosa';c++}});if(c)save()};load();fx();sp();rF();rG();
 })();
 </script>
