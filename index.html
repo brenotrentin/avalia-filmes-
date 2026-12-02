@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0F0E14"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>Meus Filmes</title>
+<meta name="theme-color" content="#0F0E14"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Meus Filmes</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600&display=swap">
 <style>
 :root{--y:#FFC800;--d:#2C2B33;--l:#97949B;--b:#0F0E14;--h:'Impact','Anton','Arial Narrow',sans-serif;--t:'Barlow',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -361,5 +361,6 @@ document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&
 const SP={'Along with the Gods (1 e 2)':[['Along with the Gods: Os Dois Mundos',2017],['Along with the Gods: Os Últimos 49 Dias',2018]],'Se Beber, Não Case! (1, 2 e 3)':[['Se Beber, Não Case!',2009],['Se Beber, Não Case! 2',2011],['Se Beber, Não Case! 3',2013]],'Guardiões da Galáxia (vol. 1, 2 e 3)':[['Guardiões da Galáxia Vol. 1',2014],['Guardiões da Galáxia Vol. 2',2017],['Guardiões da Galáxia Vol. 3',2023]]};const sp=()=>{let c=0;const N=[];S.items.forEach(i=>{const p=SP[i.t];if(p){c++;p.slice().reverse().forEach(([t,y],k)=>N.push({...i,id:uid()+k,t,y,ss:[]}))}else N.push(i)});if(c){S.items=N;S.items.forEach((it,k)=>{it.o=S.items.length-k});save()}};const fx=()=>{let c=0;S.items.forEach(i=>{if(i.t==='John Wick 3'&&+i.y===2014){i.y=2019;c++}if(i.t==='Anaconda'&&+i.y===1997){i.y=2025;c++}if(i.t==='Chico Bento e a Goiabeira Maravilhosa'){i.t='Chico Bento e a Goiabeira Maraviosa';c++}});if(c)save()};load();fx();sp();rF();rG();
 })();
 </script>
+<script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>
