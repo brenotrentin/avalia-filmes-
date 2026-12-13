@@ -9,6 +9,8 @@
 :root{--y:#FFC800;--d:#2C2B33;--l:#97949B;--b:#0F0E14;--h:'Impact','Anton','Arial Narrow',sans-serif;--t:'Barlow',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
+*{scrollbar-width:thin;scrollbar-color:var(--y) transparent}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--y);border-radius:8px}
 html,body{height:100%;margin:0;background:var(--b);color:var(--y);font-family:var(--t);font-weight:500}
 button,input,textarea{font-family:inherit}
 #app{max-width:480px;height:100%;margin:0 auto;display:flex;flex-direction:column;position:relative}
@@ -89,7 +91,7 @@ textarea{min-height:90px;font-size:13px}
   <section id="home">
     <header>
       <svg class="logo" viewBox="515 515 1238 1238" aria-label="Logo"><path d="M1752.48,667.38v547.3c0,69.25-56.14,125.39-125.39,125.39H1211.5c-14.41,0-26.09-11.68-26.09-26.09v-257.12c0-14.41,11.68-26.09,26.09-26.09h154.02c14.41,0,26.09-11.68,26.09-26.09v-50.92c0-14.41-11.68-26.09-26.09-26.09h-205.57c-14.41,0-26.09,11.68-26.09,26.09v772.64c0,14.41-11.68,26.09-26.09,26.09H695.98c-14.41,0-26.09-11.68-26.09-26.09V953.74c0-14.41-11.68-26.09-26.09-26.09H541.33c-14.41,0-26.09-11.68-26.09-26.09V541.33c0-14.41,11.68-26.09,26.09-26.09h1059.01C1684.37,515.23,1752.48,583.35,1752.48,667.38z"/><path d="M1543.81,1752.48h-355.94c-1.36,0-2.46-1.1-2.46-2.46v-307.01c0-1.36,1.1-2.46,2.46-2.46h355.94c1.36,0,2.46,1.1,2.46,2.46v307.01C1546.27,1751.38,1545.17,1752.48,1543.81,1752.48z"/></svg>
-      <div class="sb"><input id="q" type="search" placeholder="Buscar" autocomplete="off"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></div>
+      <div class="sb"><input id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Buscar" autocomplete="off"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></div>
     </header>
     <div id="fl"></div>
     <main><div id="grid"></div></main>
@@ -109,7 +111,7 @@ const STAR='<svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.
 const S={items:[],q:'',sk:null,sd:1,cols:3,cur:null,sheet:null,D:null,msg:'',arm:false};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const fd=s=>s?s.split('-').reverse().join('/'):'—';
-const score=i=>i.type==='series'?(i.ss&&i.ss.length?i.ss.reduce((a,x)=>a+x.r,0)/i.ss.length:null):(i.r==null?null:i.r);
+const score=i=>{if(i.type!=='series')return i.r==null?null:i.r;const a=i.ss||[];if(!a.length)return null;if(a.filter(x=>x.r>=11).length*2>a.length)return 11;return a.reduce((t,x)=>t+Math.min(x.r,10),0)/a.length};
 const fm=n=>Number.isInteger(n)?n:Math.round(n*10)/10;
 function ph(t){const w=String(t).toUpperCase().split(/\s+/),L=[];let c='';w.forEach(x=>{if((c+' '+x).trim().length>11&&c){L.push(c);c=x}else c=(c+' '+x).trim()});if(c)L.push(c);const y=225-(L.length-1)*24;const tx=L.map((l,i)=>`<text x="150" y="${y+i*48}" text-anchor="middle" font-family="Impact,Anton,sans-serif" font-size="40" fill="#0F0E14">${E(l)}</text>`).join('');return 'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450"><rect width="300" height="450" fill="#97949B"/>${tx}</svg>`)}
 const M=(t,y,r,w,s)=>({id:uid(),type:'movie',t,y,r,w,s,p:null,ss:[]});
@@ -301,21 +303,21 @@ if(S.sheet==='menu'){const sc=S.items.map(score).filter(x=>x!=null),av=sc.length
 el.innerHTML=`<div class="pn"><div class="ph"><h2>Perfil</h2><button type="button" class="tb" data-act="close">×</button></div>
 <div class="st"><div>${S.items.length}<small>títulos</small></div><div>${av}<small>nota média</small></div></div>
 <div class="lb" style="margin-top:16px">PÔSTERES POR LINHA</div><div class="cl" style="margin-top:6px">${[2,3,4,5].map(n=>`<button type="button" data-act="cols" data-v="${n}" class="${S.cols===n?'on':''}">${n}</button>`).join('')}</div>
-<div class="lb" style="margin-top:16px">TMDB (PÔSTERES AUTOMÁTICOS)</div><label style="margin-top:6px">Read Access Token<input id="tk" type="password" autocomplete="off" placeholder="Cole aqui o token" value="${E(gt())}"></label><div class="ac"><button type="button" class="bt" data-act="tks">Salvar token</button><button type="button" class="bt" data-act="bulk">Buscar pôsteres</button></div><p class="tmn">Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p><div class="lb" style="margin-top:16px">BACKUP</div>
+<div class="lb" style="margin-top:16px">TMDB (PÔSTERES AUTOMÁTICOS)</div><label style="margin-top:6px">Read Access Token<input id="tk" type="password" autocomplete="off" spellcheck="false" placeholder="Cole aqui o token" value="${E(gt())}"></label><div class="ac"><button type="button" class="bt" data-act="tks">Salvar token</button><button type="button" class="bt" data-act="bulk">Buscar pôsteres</button></div><p class="tmn">Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p><div class="lb" style="margin-top:16px">BACKUP</div>
 <textarea id="bk" placeholder="Toque em “Gerar” para ver o backup aqui, ou cole um backup e toque em “Importar”."></textarea>
 <div class="ac"><button type="button" class="bt" data-act="gen">Gerar</button><button type="button" class="bt" data-act="copy">Copiar</button><button type="button" class="bt" data-act="imp">Importar</button></div>
 <p class="er" id="mg" style="color:var(--y)">${E(S.msg)}</p>
 <button type="button" class="dl" data-act="wipe">${S.arm?'Toque de novo para apagar tudo':'Apagar todos os títulos'}</button></div>`;return}
 const D=S.D,sr=D.type==='series';
-const rate=sr?`<div class="lb">NOTA POR TEMPORADA (a média vira a nota)</div>${D.ss.map((x,n)=>`<div class="sr"><span>T${n+1}</span><input class="sn" type="number" min="0" max="10" step="0.5" value="${x.r>=11?'':x.r}" placeholder="0 a 10"><label class="ck"><input class="sk" type="checkbox" ${x.r>=11?'checked':''}>★★★</label><button type="button" class="tb" data-act="rms" data-i="${n}">×</button></div>`).join('')}<button type="button" class="bt" style="margin-top:8px" data-act="adds">+ Temporada</button>`
+const rate=sr?`<div class="lb">NOTA POR TEMPORADA (mais da metade com ★★★ = ★★★; senão, vale a média até 10)</div>${D.ss.map((x,n)=>`<div class="sr"><span>T${n+1}</span><input class="sn" type="number" min="0" max="10" step="0.5" value="${x.r>=11?'':x.r}" placeholder="0 a 10"><label class="ck"><input class="sk" type="checkbox" ${x.r>=11?'checked':''}>★★★</label><button type="button" class="tb" data-act="rms" data-i="${n}">×</button></div>`).join('')}<button type="button" class="bt" style="margin-top:8px" data-act="adds">+ Temporada</button>`
 :`<label>Nota (0 a 10)<input id="fr" type="number" min="0" max="10" step="0.5" value="${D.r==null||D.r>=11?'':D.r}"></label><label class="ck"><input id="fk" type="checkbox" ${D.r>=11?'checked':''}>★★★ Acima de 10 (vale 11)</label>`;
 el.innerHTML=`<div class="pn"><div class="ph"><h2>${D.id?'Editar':'Adicionar'}</h2><button type="button" class="tb" data-act="close">×</button></div>
 <div class="seg"><button type="button" data-act="type" data-v="movie" class="${sr?'':'on'}">Filme</button><button type="button" data-act="type" data-v="series" class="${sr?'on':''}">Série</button></div>
-<label>Título<input id="ft" value="${E(D.t)}" placeholder="Nome do filme ou série"></label>
-<label>Lançamento (ano)<input id="fy" type="number" value="${E(D.y)}" placeholder="2024"></label>
+<label>Título<input id="ft" autocomplete="off" autocorrect="off" spellcheck="false" value="${E(D.t)}" placeholder="Nome do filme ou série"></label>
+<label>Lançamento (ano)<input id="fy" autocomplete="off" autocorrect="off" spellcheck="false" type="number" value="${E(D.y)}" placeholder="2024"></label>
 <label>Assistiu em<input id="fw" type="date" value="${E(D.w)}"></label>
 ${rate}
-<label>Resumo<textarea id="fs" rows="3">${E(D.s)}</textarea></label>
+<label>Resumo<textarea id="fs" rows="3" autocomplete="off">${E(D.s)}</textarea></label>
 <div class="lb">PÔSTER</div><div class="pr"><img src="${D.p||ph(D.t||'Título')}" alt="${E(D.t||'Título')}"><div><label class="bt" style="margin:0">Escolher da galeria<input id="ff" type="file" accept="image/*" hidden></label><button type="button" class="bt" data-act="nop">Usar placeholder</button><button type="button" class="bt" data-act="tm">Buscar no TMDB</button></div></div>
 ${S.res?`<div class="lb">RESULTADOS (toque para usar)</div><div class="rl">${S.res.map((x,n)=>`<button type="button" data-act="pick" data-n="${n}"><img src="${x.p||ph(x.t)}" alt="${E(x.t)}">${E(x.t)}${x.y?' ('+x.y+')':''}</button>`).join('')}</div>`:''}<p class="er">${E(S.msg)}</p><button type="button" class="sv" data-act="save">Salvar</button>${D.id?`<button type="button" class="dl" data-act="del">${S.arm?'Toque de novo para excluir':'Excluir'}</button>`:''}</div>`}
 function open(it){S.res=null;S.msg='';S.arm=false;S.D=it?JSON.parse(JSON.stringify(it)):{type:'movie',t:'',y:'',w:today(),s:'',r:null,p:null,ss:[{r:0}]};S.sheet='form';rS();push('sheet')}
