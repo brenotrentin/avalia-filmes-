@@ -14,6 +14,10 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;scrollbar-width:thin;scrollbar-color:var(--y) transparent}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--y);border-radius:8px}
 [hidden]{display:none!important}
+@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes up{from{transform:translateY(36px);opacity:0}to{transform:none;opacity:1}}@keyframes slide{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}@keyframes spin{to{transform:rotate(360deg)}}
+#sheet.anim{animation:fade .22s ease}#sheet.anim .pn{animation:up .3s cubic-bezier(.2,.8,.2,1)}.enter{animation:slide .26s ease}#home.enter{animation:fade .22s ease}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html,body{overscroll-behavior-y:none}
 html,body{height:100%;margin:0;background:var(--b);color:var(--y);font-family:var(--t);font-weight:500}
 button,input,textarea{font-family:inherit}
 svg{display:block}
@@ -24,8 +28,8 @@ header{display:flex;gap:12px;align-items:center;padding:14px 16px 8px}
 .sb{flex:1;display:flex;justify-content:flex-end}
 .sbx{display:flex;width:48px;height:48px;border-radius:13px;background:var(--y);overflow:hidden;transition:width .3s ease}
 .sb.open .sbx{width:100%}
-.sbx input{flex:1;min-width:0;width:0;border:0;background:transparent;color:var(--b);font:600 16px var(--t);padding:0 0 0 14px;outline:0;opacity:0;transition:opacity .2s .1s}
-.sb.open .sbx input{opacity:1}
+.sbx input{flex:1;min-width:0;width:0;border:0;background:transparent;color:var(--b);font:600 16px var(--t);padding:0;outline:0;opacity:0;transition:opacity .2s .1s}
+.sb.open .sbx input{opacity:1;padding-left:14px}
 .sbx input::placeholder{color:rgba(15,14,20,.55)}
 .sbb{flex:none;width:48px;height:48px;border:0;background:transparent;color:var(--b);display:grid;place-items:center;padding:0}
 .sbb svg{width:26px;height:26px}
@@ -43,11 +47,11 @@ main{flex:1;overflow-y:auto;padding:4px 12px 16px}
 .c4 .bd svg,.c5 .bd svg{width:13px;height:13px}
 .c4,.c5{gap:6px!important}
 .em{grid-column:1/-1;text-align:center;color:var(--l);padding:40px 16px;margin:0}
-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;border-top:3px solid var(--d);background:var(--b)}
-.ib{width:58px;height:58px;border:0;border-radius:13px;background:var(--y);display:grid;place-items:center;padding:0}
-.ib.c{width:66px;height:66px;border-radius:15px}
-.ib svg{width:34px;height:34px;fill:var(--b)}
-.ib.c svg{width:40px;height:40px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:10px 24px;border-top:3px solid var(--d);background:var(--b)}
+.ib{width:52px;height:52px;border:0;border-radius:12px;background:var(--y);display:grid;place-items:center;padding:0}
+.ib.c{width:58px;height:58px;border-radius:13px}
+.ib svg{width:30px;height:30px;fill:var(--b)}
+.ib.c svg{width:36px;height:36px}
 .ib.on{background:var(--d);box-shadow:inset 0 0 0 2px var(--y)}.ib.on svg{fill:var(--y)}
 .wh{padding:14px 16px 8px}
 .wh h1{margin:0 0 10px;font:22px/1.1 var(--h);text-transform:uppercase}
@@ -84,6 +88,8 @@ hr{border:0;height:3px;background:var(--d);margin:16px -16px}
 .info .rs{font:600 15px/1.4 var(--t);color:var(--y)}
 .ss{margin-top:14px;display:grid;gap:6px}
 .ss div{display:flex;justify-content:space-between;background:var(--d);border-radius:10px;padding:10px 14px;font:15px var(--h)}
+#ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 6px);width:42px;height:42px;border-radius:50%;background:var(--y);color:var(--b);display:grid;place-items:center;z-index:9;opacity:0;pointer-events:none;transform:translate(-50%,-60px)}
+#ptr svg{width:24px;height:24px}#ptr.spin svg{animation:spin .7s linear infinite}
 #sheet{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center;z-index:5}
 .pn{width:100%;max-width:480px;max-height:92%;overflow-y:auto;background:var(--b);border:3px solid var(--d);border-bottom:0;border-radius:18px 18px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}
 .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
@@ -99,11 +105,13 @@ label input:not([type=checkbox]),textarea{display:block;width:100%;margin-top:6p
 .sr span{font:15px var(--h);width:34px}
 .sr .sn{flex:1;border:0;border-radius:10px;background:var(--d);color:var(--y);font:600 16px var(--t);padding:10px 12px;min-width:0}
 .sr .ck{margin:0;font-size:15px}
+.ck.st3,.sr .ck.st3{font-size:22px;gap:10px;line-height:1}.ck.st3 input{width:26px;height:26px}
 .pr{display:flex;gap:12px;margin-top:6px;align-items:flex-start}
 .pr img{width:84px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;background:var(--l)}
 .pr>div{display:grid;gap:8px}
 .sv{background:var(--y);color:var(--b);width:100%;margin-top:14px;font-size:18px}
 .dl{width:100%;margin-top:10px;color:var(--l)}
+.bt{text-transform:none}.bt.gyb{color:var(--l)}
 .er{color:#ff8a8a;margin:8px 0 0;min-height:1em;font-size:15px}
 .cl{display:flex;gap:8px;margin-top:6px}.cl button{flex:1}
 textarea{min-height:90px;font-size:15px}
@@ -111,6 +119,8 @@ textarea{min-height:90px;font-size:15px}
 .sx{background:var(--d);border-radius:16px;padding:16px 10px 14px;text-align:center;border-top:4px solid var(--y)}
 .sx b{display:block;font:clamp(40px,13vw,58px)/1 var(--h);font-weight:400;color:var(--y)}
 .sx small{display:block;margin-top:8px;font:600 12px var(--t);color:var(--l);text-transform:uppercase;letter-spacing:.8px}
+.gy{color:var(--l);text-transform:none;font:600 12px var(--t);letter-spacing:0}.lc{text-transform:lowercase}
+.st2{margin-top:10px}.sx.s{padding:12px 10px 10px;border-top-width:3px}.sx.s b{font-size:clamp(28px,9vw,38px)}
 .tmn{font:12px var(--t);color:var(--l);margin:8px 0 0}
 .ac{display:flex;gap:8px;margin-top:8px}.ac .bt{flex:1;padding:11px 6px;font-size:13px}
 .bk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
@@ -136,13 +146,13 @@ textarea{min-height:90px;font-size:15px}
   <section id="home">
     <header>
       <svg class="logo" viewBox="515 515 1238 1238" aria-label="Logo"><path d="M1752.48,667.38v547.3c0,69.25-56.14,125.39-125.39,125.39H1211.5c-14.41,0-26.09-11.68-26.09-26.09v-257.12c0-14.41,11.68-26.09,26.09-26.09h154.02c14.41,0,26.09-11.68,26.09-26.09v-50.92c0-14.41-11.68-26.09-26.09-26.09h-205.57c-14.41,0-26.09,11.68-26.09,26.09v772.64c0,14.41-11.68,26.09-26.09,26.09H695.98c-14.41,0-26.09-11.68-26.09-26.09V953.74c0-14.41-11.68-26.09-26.09-26.09H541.33c-14.41,0-26.09-11.68-26.09-26.09V541.33c0-14.41,11.68-26.09,26.09-26.09h1059.01C1684.37,515.23,1752.48,583.35,1752.48,667.38z"/><path d="M1543.81,1752.48h-355.94c-1.36,0-2.46-1.1-2.46-2.46v-307.01c0-1.36,1.1-2.46,2.46-2.46h355.94c1.36,0,2.46,1.1,2.46,2.46v307.01C1546.27,1751.38,1545.17,1752.48,1543.81,1752.48z"/></svg>
-      <div class="sb" id="sb"><div class="sbx"><input id="q" type="search" placeholder="Buscar" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" class="sbb" data-act="sbtog" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button></div></div>
+      <div class="sb" id="sb"><div class="sbx"><input id="q" type="search" placeholder="Buscar" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" class="sbb" data-act="sbtog" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M14.6 14.6L20.5 20.5"/></svg></button></div></div>
     </header>
     <div id="fl"></div>
     <main><div id="grid"></div></main>
   </section>
   <section id="wl" hidden>
-    <div class="wh"><h1>Assistir em breve</h1><div class="wb"><input id="wq" type="search" placeholder="Buscar filme ou série para adicionar" autocomplete="off" autocorrect="off" spellcheck="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></div></div>
+    <div class="wh"><h1>Assistir em breve</h1><div class="wb"><input id="wq" type="search" placeholder="Buscar filme ou série para adicionar" autocomplete="off" autocorrect="off" spellcheck="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M14.6 14.6L20.5 20.5"/></svg></div></div>
     <p class="wmsg" id="wm"></p>
     <main><div id="wlm"></div></main>
   </section>
@@ -153,6 +163,7 @@ textarea{min-height:90px;font-size:15px}
     <button type="button" class="ib" data-act="menu" aria-label="Perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 22c0-6 3.5-9 9-9s9 3 9 9z"/></svg></button>
   </nav>
 </div>
+<div id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 11-2.3-5.7M20 4v5h-5"/></svg></div>
 <div id="sheet" hidden></div>
 <script>
 (()=>{
@@ -349,7 +360,7 @@ function rW(){const q=S.wq.trim();let h='';
 if(q.length>=2){if(S.wr===null)h='<p class="em">Buscando…</p>';else if(!S.wr.length)h='<p class="em">Nada encontrado.</p>';else h=`<div class="rg">${S.wr.map((x,n)=>{const inW=S.wl.some(w=>same(w,{...x,tid:x.id})),seen=S.items.some(i=>same(i,{...x,tid:x.id}));return`<button type="button" class="rc ${seen?'dim':''}" data-act="wadd" data-n="${n}"><span class="pc"><img alt="${E(x.t)}" src="${x.p||ph(x.t)}"><b class="bd">${ic(inW||seen?P.chk:P.plus)}</b></span><span class="cp">${E(x.t)}${x.y?' ('+x.y+')':''}${seen?' · já assistido':''}</span></button>`}).join('')}</div>`}
 else h=S.wl.length?`<div class="rg">${S.wl.map(w=>`<button type="button" class="rc" data-act="wopen" data-id="${w.id}"><span class="pc"><img alt="${E(w.t)}" src="${w.p||ph(w.t)}"></span><span class="cp">${E(w.t)}${w.y?' ('+w.y+')':''}</span></button>`).join('')}</div>`:'<p class="em">Sua lista está vazia. Pesquise acima um filme ou série para guardar e assistir depois.</p>';
 $('#wlm').innerHTML=h}
-function go(v){S.view=v;$('#home').hidden=v!=='home';$('#wl').hidden=v!=='wl';$('#detail').hidden=v!=='detail';$('#nwl').classList.toggle('on',v==='wl');if(v==='detail')rD();if(v==='wl')rW()}
+function go(v){const pv=S.view;S.view=v;$('#home').hidden=v!=='home';$('#wl').hidden=v!=='wl';$('#detail').hidden=v!=='detail';$('#nwl').classList.toggle('on',v==='wl');if(v==='detail')rD();if(v==='wl')rW();if(v!==pv){const t=$('#'+v);t.classList.remove('enter');void t.offsetWidth;t.classList.add('enter');setTimeout(()=>t.classList.remove('enter'),350)}}
 function rD(){const i=S.items.find(x=>x.id===S.cur);if(!i){go('home');return}const s=score(i);
 const big=s==null?'<div class="sc"><span class="n">–</span></div>':s>=11?`<div class="tri">${STAR}${STAR}${STAR}</div>`:`<div class="sc" style="--fs:${String(fm(s)).length>2?'clamp(32px,10vw,48px)':'clamp(40px,13vw,62px)'}"><span class="n">${fm(s)}</span><svg viewBox="0 0 10 100" preserveAspectRatio="none"><line x1="1.5" y1="97" x2="8.5" y2="3" vector-effect="non-scaling-stroke"/></svg><span class="m">10</span></div>`;
 const ss=i.type==='series'?`<div class="ss">${(i.ss||[]).map((x,n)=>`<div><span>TEMPORADA ${n+1}</span><b style="font-weight:400">${x.r>=11?'★★★':fm(x.r)}</b></div>`).join('')}</div>`:'';
@@ -358,20 +369,21 @@ $('#detail').scrollTop=0}
 function col(){const D=S.D,g=id=>$('#'+id);if(!g('ft'))return;D.t=g('ft').value.trim();D.y=g('fy').value;D.w=g('fw').value||(/^\d{4}-\d\d-\d\d$/.test(D.w)?'':D.w);D.s=g('fs').value;
 if(D.type==='movie'){D.r=g('fk').checked?11:(g('fr').value===''?null:Math.min(10,Math.max(0,parseFloat(g('fr').value))))}
 else{D.ss=[...document.querySelectorAll('.sr')].map(r=>({r:r.querySelector('.sk').checked?11:Math.min(10,Math.max(0,parseFloat(r.querySelector('.sn').value)||0))}))}}
-function rS(){const el=$('#sheet');if(!S.sheet){el.hidden=true;return}el.hidden=false;
-if(S.sheet==='menu'){const sc=S.items.map(score).filter(x=>x!=null),av=sc.length?fm(Math.round(sc.reduce((a,b)=>a+b,0)/sc.length*10)/10):'–';
+function rS(){const el=$('#sheet');if(!S.sheet){el.hidden=true;return}if(el.hidden){el.classList.add('anim');setTimeout(()=>el.classList.remove('anim'),400)}el.hidden=false;
+if(S.sheet==='menu'){const Y=new Date().getFullYear(),yr=S.items.filter(i=>wk(i).slice(0,4)===String(Y)).length,sc=S.items.map(score).filter(x=>x!=null),av=sc.length?fm(Math.round(sc.reduce((a,b)=>a+b,0)/sc.length*10)/10):'–';
 el.innerHTML=`<div class="pn"><div class="ph"><h2>Perfil</h2><button type="button" class="tb" data-act="close">×</button></div>
 <div class="st"><div class="sx"><b>${S.items.length}</b><small>títulos assistidos</small></div><div class="sx"><b>${av}</b><small>nota média</small></div></div>
+<div class="st st2"><div class="sx s"><b>${yr}</b><small>assistidos em ${Y}</small></div><div class="sx s"><b>${S.wl.length}</b><small>assistir em breve</small></div></div>
 <div class="lb" style="margin-top:20px">Pôsteres por linha</div><div class="cl">${[2,3,4,5].map(n=>`<button type="button" data-act="cols" data-v="${n}" class="${S.cols===n?'on':''}">${n}</button>`).join('')}</div>
-<div class="lb" style="margin-top:20px">TMDB (pôsteres automáticos)</div><label style="margin-top:6px">Read Access Token<input id="tk" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" style="-webkit-text-security:disc" placeholder="Cole aqui o token" value="${E(gt())}"></label><div class="ac"><button type="button" class="bt" data-act="tks">Salvar token</button><button type="button" class="bt" data-act="bulk">Buscar pôsteres</button></div><p class="tmn">Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p>
+<div class="lb" style="margin-top:20px">TMDB <span class="lc">(pôsteres automáticos)</span></div><label style="margin-top:6px">Read Access Token<input id="tk" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" style="-webkit-text-security:disc" placeholder="Cole aqui o token" value="${E(gt())}"></label><div class="ac"><button type="button" class="bt" data-act="tks">Salvar token</button><button type="button" class="bt" data-act="bulk">Buscar pôsteres</button></div><p class="tmn">Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p>
 <div class="lb" style="margin-top:20px">Backup</div><div class="bk"><button type="button" data-act="gen">${ic(P.dl)}GERAR BACKUP</button><button type="button" data-act="imp">${ic(P.ul)}IMPORTAR LISTA</button></div><input id="bf" type="file" hidden>
 <p class="er" id="mg" style="color:var(--y)">${E(S.msg)}</p>
 <div class="tr"><button type="button" class="trb ${S.arm?'on':''}" data-act="wipe" aria-label="Apagar todos os títulos">${ic(P.trash)}</button><span class="tw">${S.arm?'Toque de novo para apagar tudo':'Apagar todos os títulos'}</span></div></div>`;return}
 if(S.sheet==='wld'){const w=S.wl.find(x=>x.id===S.sel);if(!w){S.sheet=null;el.hidden=true;return}
 el.innerHTML=`<div class="pn"><div class="ph"><h2>Assistir em breve</h2><button type="button" class="tb" data-act="close">×</button></div><div class="wd"><img src="${w.p||ph(w.t)}" alt="${E(w.t)}"><div><h3>${E(w.t)}</h3><p>${E(w.y||'')}${w.type==='series'?' · Série':''}</p></div></div><p class="rsx">${E(w.s||'Sem resumo ainda. Em Perfil, toque em Buscar pôsteres para carregar.')}</p><button type="button" class="sv" data-act="wseen">Já assisti</button><button type="button" class="dl" data-act="wrm">${S.arm?'Toque de novo para remover':'Remover da lista'}</button></div>`;return}
 const D=S.D,sr=D.type==='series';
-const rate=sr?`<div class="lb">Nota por temporada (mais da metade com ★★★ = ★★★; senão, vale a média até 10)</div>${D.ss.map((x,n)=>`<div class="sr"><span>T${n+1}</span><input class="sn" type="number" min="0" max="10" step="0.5" value="${x.r>=11?'':x.r}" placeholder="0 a 10"><label class="ck"><input class="sk" type="checkbox" ${x.r>=11?'checked':''}>★★★</label><button type="button" class="tb" data-act="rms" data-i="${n}">×</button></div>`).join('')}<button type="button" class="bt" style="margin-top:8px" data-act="adds">+ Temporada</button>`
-:`<label>Nota (0 a 10)<input id="fr" type="number" min="0" max="10" step="0.5" value="${D.r==null||D.r>=11?'':D.r}"></label><label class="ck"><input id="fk" type="checkbox" ${D.r>=11?'checked':''}>★★★ Acima de 10 (vale 11)</label>`;
+const rate=sr?`<div class="lb">Nota por temporada <span class="gy">(mais da metade com ★★★ = ★★★; senão, vale a média até 10)</span></div>${D.ss.map((x,n)=>`<div class="sr"><span>T${n+1}</span><input class="sn" type="number" min="0" max="10" step="0.5" value="${x.r>=11?'':x.r}" placeholder="0 a 10"><label class="ck st3"><input class="sk" type="checkbox" ${x.r>=11?'checked':''}>★★★</label><button type="button" class="tb" data-act="rms" data-i="${n}">×</button></div>`).join('')}<button type="button" class="bt" style="margin-top:8px" data-act="adds">+ Temporada</button>`
+:`<label>Nota (0 a 10)<input id="fr" type="number" min="0" max="10" step="0.5" value="${D.r==null||D.r>=11?'':D.r}"></label><label class="ck st3"><input id="fk" type="checkbox" ${D.r>=11?'checked':''}>★★★</label>`;
 el.innerHTML=`<div class="pn"><div class="ph"><h2>${D.id?'Editar':'Adicionar'}</h2><button type="button" class="tb" data-act="close">×</button></div>
 <div class="seg"><button type="button" data-act="type" data-v="movie" class="${sr?'':'on'}">Filme</button><button type="button" data-act="type" data-v="series" class="${sr?'on':''}">Série</button></div>
 <label>Título<input id="ft" autocomplete="off" autocorrect="off" spellcheck="false" value="${E(D.t)}" placeholder="Nome do filme ou série"></label>
@@ -379,7 +391,7 @@ el.innerHTML=`<div class="pn"><div class="ph"><h2>${D.id?'Editar':'Adicionar'}</
 <label>Assistiu em<input id="fw" type="date" value="${E(D.w)}"></label>
 ${rate}
 <label>Resumo<textarea id="fs" rows="3" autocomplete="off">${E(D.s)}</textarea></label>
-<div class="lb">Pôster</div><div class="pr"><img src="${D.p||ph(D.t||'Título')}" alt="${E(D.t||'Título')}"><div><label class="bt" style="margin:0">Escolher da galeria<input id="ff" type="file" accept="image/*" hidden></label><button type="button" class="bt" data-act="nop">Usar placeholder</button><button type="button" class="bt" data-act="tm">Buscar no TMDB</button></div></div>
+<div class="lb">Pôster</div><div class="pr"><img src="${D.p||ph(D.t||'Título')}" alt="${E(D.t||'Título')}"><div><button type="button" class="bt" data-act="tm">buscar no tmdb</button><label class="bt" style="margin:0">escolher da galeria<input id="ff" type="file" accept="image/*" hidden></label><button type="button" class="bt gyb" data-act="nop">usar placeholder</button></div></div>
 ${S.res?`<div class="lb">Resultados (toque para usar)</div><div class="rl">${S.res.map((x,n)=>`<button type="button" data-act="pick" data-n="${n}"><img src="${x.p||ph(x.t)}" alt="${E(x.t)}">${E(x.t)}${x.y?' ('+x.y+')':''}</button>`).join('')}</div>`:''}<p class="er">${E(S.msg)}</p><button type="button" class="sv" data-act="save">Salvar</button>${D.id?`<button type="button" class="dl" data-act="del">${S.arm?'Toque de novo para excluir':'Excluir'}</button>`:''}</div>`}
 function openForm(it,pre){S.res=null;S.msg='';S.arm=false;S.D=it?JSON.parse(JSON.stringify(it)):Object.assign({type:'movie',t:'',y:'',w:today(),s:'',r:null,p:null,ss:[{r:0}]},pre||{});S.sheet='form';rS();push('sheet')}
 function gen(){const strip=p=>p&&p.startsWith(IMG)?null:p;const o={v:2,items:S.items.map(i=>({...i,p:strip(i.p)})),wl:S.wl.map(w=>({...w,p:strip(w.p)})),cols:S.cols};
@@ -427,6 +439,13 @@ $('#wq').addEventListener('input',e=>{S.wq=e.target.value;const v=S.wq.trim(),my
 document.addEventListener('change',e=>{const t=e.target;
 if(t.id==='bf'&&t.files[0]){readBk(t.files[0]);t.value=''}
 if(t.id==='ff'&&t.files[0]){col();const f=t.files[0],r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=300;c.height=450;const x=c.getContext('2d'),k=Math.max(300/im.width,450/im.height),w=im.width*k,h=im.height*k;x.drawImage(im,(300-w)/2,(450-h)/2,w,h);S.D.p=c.toDataURL('image/jpeg',.82);rS()};im.src=r.result};r.readAsDataURL(f)}});
+(()=>{const p=$('#ptr');let y0=0,dy=0,on=false,sc=null;
+const scr=t=>{while(t&&t!==document.body&&t!==document.documentElement){if(t.scrollHeight>t.clientHeight+1&&/auto|scroll/.test(getComputedStyle(t).overflowY))return t;t=t.parentElement}return null};
+const hide=()=>{p.style.transition='transform .2s,opacity .2s';p.style.opacity=0;p.style.transform='translate(-50%,-60px)'};
+document.addEventListener('touchstart',e=>{on=false;if(S.sheet||e.touches.length!==1)return;sc=scr(e.target);if(sc&&sc.scrollTop>0)return;y0=e.touches[0].clientY;dy=0;on=true;p.style.transition='none'},{passive:true});
+document.addEventListener('touchmove',e=>{if(!on)return;dy=e.touches[0].clientY-y0;if(sc&&sc.scrollTop>0){on=false;hide();return}if(dy<=0){hide();return}p.style.opacity=Math.min(dy/90,1);p.style.transform='translate(-50%,'+(Math.min(dy*.5,84)-60)+'px) rotate('+dy*2+'deg)'},{passive:true});
+document.addEventListener('touchend',()=>{if(!on)return;on=false;if(dy*.5>=64){p.style.transition='transform .2s';p.style.transform='translate(-50%,24px)';p.classList.add('spin');setTimeout(()=>location.reload(),400)}else hide()},{passive:true});
+})();
 load();rF();rG();go('home');
 })();
 </script>
