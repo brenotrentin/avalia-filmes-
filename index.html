@@ -335,7 +335,7 @@ They Will Kill You|2026|10|2026-11-01|
 Coração Selvagem|1990|8|2026-11-22|`;
 function seed2(){return RAW.trim().split('\n').map((l,n)=>{const[t,y,r,w,k]=l.split('|');const v=r==='S'?11:parseFloat(r);const it={id:uid()+n,type:k?'series':'movie',t,y:y?+y:'',w,s:'',p:null,o:n+1,r:null,ss:[]};if(k)it.ss=Array.from({length:+k},()=>({r:v}));else it.r=v;return it}).reverse()}
 const KEY='filmes_v3',TK='filmes_tmdb',IMG='https://image.tmdb.org/t/p/w342';
-function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S.items=o.items||[];S.cols=o.cols||3;S.wl=o.wl||[];return}}catch(e){}S.items=seed2()}
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S.items=o.items||[];S.cols=o.cols||3;S.wl=o.wl||[];return}}catch(e){}if(/[?&]novo(&|$)/.test(location.search)){S.items=[];save();return}S.items=seed2()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({items:S.items,cols:S.cols,wl:S.wl}))}catch(e){}}
 const gt=()=>{try{return localStorage.getItem(TK)||''}catch(e){return''}};
 const ms=()=>{const e=$('#mg');if(e)e.textContent=S.msg};
